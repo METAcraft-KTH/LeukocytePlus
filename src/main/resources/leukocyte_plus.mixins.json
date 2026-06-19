@@ -13,19 +13,21 @@
 		"EndCrystalMixin",
 		"ItemAccessor",
 		"ItemFrameMixin",
-		"LivingEntityMixin",
 		"LargeFireballMixin",
 		"LightningBoltMixin",
+		"LivingEntityMixin",
 		"MinecartTNTMixin",
 		"PlayerMixin",
 		"PrimedTntMixin",
 		"ProjectileMixin",
 		"RespawnAnchorBlockMixin",
 		"ServerPlayerMixin",
+		"SulfurCubeMixin",
 		"WitherBossMixin",
 		"WitherSkullMixin",
 		"WolfMixin"
 	],
+	"mixinextras": {"minVersion": "0.5.4"},
 	"injectors": {
 		"defaultRequire": 1
 	}

@@ -37,6 +37,20 @@ public interface FireEvents {
 		return EventResult.PASS;
 	});
 
+	StimulusEvent<FireEvents> SULFUR_CUBE_EXPLOSION = StimulusEvent.create(FireEvents.class, ctx -> (world, pos, igniter) -> {
+		try {
+			for (var listener : ctx.getListeners()) {
+				var result = listener.createFire(world, pos, igniter);
+				if (result != EventResult.PASS) {
+					return result;
+				}
+			}
+		} catch (Throwable t) {
+			ctx.handleException(t);
+		}
+		return EventResult.PASS;
+	});
+
 	StimulusEvent<FireEvents> EXPLOSIVE_FIREBALL_FIRE = StimulusEvent.create(FireEvents.class, ctx -> (world, pos, igniter) -> {
 		try {
 			for (var listener : ctx.getListeners()) {

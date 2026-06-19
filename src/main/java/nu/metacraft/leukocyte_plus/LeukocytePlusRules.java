@@ -13,6 +13,10 @@ public class LeukocytePlusRules {
 	public static final ProtectionRule TNT_EXPLOSION = register("tnt_explosion");
 	public static final ProtectionRule TNT_INSTANT_EXPLOSION = register("tnt_instant_explosion");
 	public static final ProtectionRule TNT_FUSE_EXPLOSION = register("tnt_fuse_explosion");
+	public static final ProtectionRule SULFUR_CUBE_EXPLOSION = register("sulfur_cube_explosion");
+	public static final ProtectionRule SULFUR_CUBE_EXPLOSION_FIRE = register("sulfur_cube_explosion_fire");
+	public static final ProtectionRule SULFUR_CUBE_INSTANT_EXPLOSION = register("sulfur_cube_instant_explosion");
+	public static final ProtectionRule SULFUR_CUBE_FUSE_EXPLOSION = register("sulfur_cube_fuse_explosion");
 	public static final ProtectionRule TNT_MINECART_EXPLOSION = register("tnt_minecart_explosion");
 	public static final ProtectionRule TNT_MINECART_FUSE_EXPLOSION = register("tnt_minecart_fuse_explosion");
 	public static final ProtectionRule TNT_MINECART_INSTANT_EXPLOSION = register("tnt_minecart_instant_explosion");

@@ -65,6 +65,34 @@ public interface ExplosionEvents {
 		return EventResult.PASS;
 	});
 
+	StimulusEvent<ExplosionEvents> SULFUR_CUBE_EXPLOSION_FUSE = StimulusEvent.create(ExplosionEvents.class, ctx -> (world, pos, igniter) -> {
+		try {
+			for (var listener : ctx.getListeners()) {
+				var result = listener.explode(world, pos, igniter);
+				if (result != EventResult.PASS) {
+					return result;
+				}
+			}
+		} catch (Throwable t) {
+			ctx.handleException(t);
+		}
+		return EventResult.PASS;
+	});
+
+	StimulusEvent<ExplosionEvents> SULFUR_CUBE_EXPLOSION_INSTANT = StimulusEvent.create(ExplosionEvents.class, ctx -> (world, pos, igniter) -> {
+		try {
+			for (var listener : ctx.getListeners()) {
+				var result = listener.explode(world, pos, igniter);
+				if (result != EventResult.PASS) {
+					return result;
+				}
+			}
+		} catch (Throwable t) {
+			ctx.handleException(t);
+		}
+		return EventResult.PASS;
+	});
+
 	StimulusEvent<ExplosionEvents> BED = StimulusEvent.create(ExplosionEvents.class, ctx -> (world, pos, igniter) -> {
 		try {
 			for (var listener : ctx.getListeners()) {

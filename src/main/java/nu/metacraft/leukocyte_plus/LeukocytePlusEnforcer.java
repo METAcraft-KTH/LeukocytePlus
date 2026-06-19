@@ -94,6 +94,31 @@ public class LeukocytePlusEnforcer implements ProtectionRuleEnforcer {
 				return rule;
 			};
 		});
+		this.forRule(events, ruleMap.test(LeukocytePlusRules.SULFUR_CUBE_EXPLOSION)).applySimple(ExplosionEvents.SULFUR_CUBE_EXPLOSION_FUSE, rule -> {
+			return (world, pos, igniter) -> {
+				return rule;
+			};
+		});
+		this.forRule(events, ruleMap.test(LeukocytePlusRules.SULFUR_CUBE_EXPLOSION)).applySimple(ExplosionEvents.SULFUR_CUBE_EXPLOSION_INSTANT, rule -> {
+			return (world, pos, igniter) -> {
+				return rule;
+			};
+		});
+		this.forRule(events, ruleMap.test(LeukocytePlusRules.SULFUR_CUBE_FUSE_EXPLOSION)).applySimple(ExplosionEvents.SULFUR_CUBE_EXPLOSION_FUSE, rule -> {
+			return (world, pos, igniter) -> {
+				return rule;
+			};
+		});
+		this.forRule(events, ruleMap.test(LeukocytePlusRules.SULFUR_CUBE_INSTANT_EXPLOSION)).applySimple(ExplosionEvents.SULFUR_CUBE_EXPLOSION_INSTANT, rule -> {
+			return (world, pos, igniter) -> {
+				return rule;
+			};
+		});
+		this.forRule(events, ruleMap.test(LeukocytePlusRules.SULFUR_CUBE_EXPLOSION_FIRE)).applySimple(FireEvents.SULFUR_CUBE_EXPLOSION, rule -> {
+			return (world, pos, igniter) -> {
+				return rule;
+			};
+		});
 		this.forRule(events, ruleMap.test(LeukocytePlusRules.BED_EXPLOSION)).applySimple(ExplosionEvents.BED, rule -> {
 			return (world, pos, igniter) -> {
 				return rule;
