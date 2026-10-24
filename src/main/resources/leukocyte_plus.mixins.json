@@ -22,12 +22,15 @@
 		"ProjectileMixin",
 		"RespawnAnchorBlockMixin",
 		"ServerPlayerMixin",
+		"StrawBedBlockMixin",
 		"SulfurCubeMixin",
 		"WitherBossMixin",
 		"WitherSkullMixin",
 		"WolfMixin"
 	],
-	"mixinextras": {"minVersion": "0.5.4"},
+	"mixinextras": {
+		"minVersion": "0.5.4"
+	},
 	"injectors": {
 		"defaultRequire": 1
 	}
