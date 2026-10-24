@@ -1,5 +1,6 @@
 package nu.metacraft.leukocyte_plus.mixin;
 
+import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -14,10 +15,10 @@ import xyz.nucleoid.stimuli.event.EventResult;
 public class ProjectileMixin {
 
 	@Inject(method = "mayBreak", at = @At("HEAD"), cancellable = true)
-	public void canBreakBlocks(ServerLevel world, CallbackInfoReturnable<Boolean> cir) {
+	public void canBreakBlocks(ServerLevel level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
 		var projectile = (Projectile) (Object) this;
 		try (var invokers = Stimuli.select().forEntity(projectile)) {
-			var result = invokers.get(ProjectileBreaksBlocks.EVENT).shouldBreakBlock(projectile, world);
+			var result = invokers.get(ProjectileBreaksBlocks.EVENT).shouldBreakBlock(projectile, level);
 			if (result == EventResult.ALLOW) {
 				cir.setReturnValue(true);
 			} else if (result == EventResult.DENY) {
