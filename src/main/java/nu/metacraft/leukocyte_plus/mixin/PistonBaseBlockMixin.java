@@ -7,6 +7,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import nu.metacraft.leukocyte_plus.EventHelper;
@@ -48,13 +49,15 @@ public class PistonBaseBlockMixin {
 		var offset = pos.relative(direction);
 		if (EventHelper.preventPistonMove(level, pos) || EventHelper.preventPistonMove(level, offset)) {
 			if (level instanceof ServerLevel sl) {
+				sl.getChunkSource().chunkMap.getPlayers(ChunkPos.containing(pos), false).forEach(player -> {
+					player.connection.send(
+							new ClientboundBlockUpdatePacket(pos.immutable(), Blocks.OBSIDIAN.defaultBlockState())
+					);
+				});
 				sl.getServer().schedule(sl.getServer().wrapRunnable(() -> {
 					sl.getChunkSource().chunkMap.getPlayers(ChunkPos.containing(pos), false).forEach(player -> {
 						player.connection.send(
 								new ClientboundBlockUpdatePacket(pos.immutable(), state)
-						);
-						player.connection.send(
-								new ClientboundBlockUpdatePacket(offset, level.getBlockState(offset))
 						);
 					});
 				}));
