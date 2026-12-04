@@ -346,6 +346,10 @@ public class LeukocytePlusEnforcer implements ProtectionRuleEnforcer {
 				ArmorDamageEvent.EVENT, rule -> (player, source, damage, itemDamage, slot, item) -> rule
 		);
 
+		this.forRule(events, ruleMap.test(LeukocytePlusRules.PISTON)).applySimple(
+				PistonEvent.EVENT, rule -> (level, blockPos) -> rule
+		);
+
 	}
 
 	protected void restoreEntityForClients(Entity entity) {

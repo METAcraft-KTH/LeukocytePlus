@@ -1,10 +1,8 @@
 package nu.metacraft.leukocyte_plus;
 
 import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
+import nu.metacraft.leukocyte_plus.events.*;
 import org.jetbrains.annotations.Nullable;
-import nu.metacraft.leukocyte_plus.events.ExplosionEvents;
-import nu.metacraft.leukocyte_plus.events.FireEvents;
-import nu.metacraft.leukocyte_plus.events.WitherGriefEvent;
 import xyz.nucleoid.stimuli.Stimuli;
 import xyz.nucleoid.stimuli.event.EventResult;
 import xyz.nucleoid.stimuli.event.StimulusEvent;
@@ -94,6 +92,16 @@ public class EventHelper {
 			}
 		}
 		return original;
+	}
+
+	public static boolean preventPistonMove(Level level, BlockPos pos) {
+		try (var invokers = Stimuli.select().at(level, pos)) {
+			var result = invokers.get(PistonEvent.EVENT).move(level, pos);
+			if (result != EventResult.PASS) {
+				return result == EventResult.DENY;
+			}
+		}
+		return false;
 	}
 
 }

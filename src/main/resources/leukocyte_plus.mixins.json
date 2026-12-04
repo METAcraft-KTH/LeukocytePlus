@@ -17,6 +17,7 @@
 		"LightningBoltMixin",
 		"LivingEntityMixin",
 		"MinecartTNTMixin",
+		"PistonBaseBlockMixin",
 		"PlayerMixin",
 		"PrimedTntMixin",
 		"ProjectileMixin",
